@@ -83,11 +83,60 @@ These are monitoring use cases, not claims of confirmed attacks.
 - Security monitoring architecture
 - Technical documentation
 
-## Evidence
 
-Sanitized monitoring screenshots and additional practical findings may be added to this repository.
+## Monitoring Evidence
 
-Production credentials, private logs, customer information, and sensitive server configuration are not included.
+### Blue Boy Shop Production Server — November 30, 2026
+
+This section documents security monitoring results collected from the Blue Boy Shop production server using Wazuh SIEM.
+
+**Monitored endpoint:** `bbs-production`  
+**Agent ID:** `002`  
+**Operating system:** Ubuntu Linux  
+**Agent status:** Active at the time of verification
+
+### 1. Wazuh Threat Hunting Dashboard
+
+The Wazuh dashboard recorded **2,572 monitoring events** for the `bbs-production` agent during the displayed 24-hour period.
+
+The dashboard showed:
+
+- 2,572 total monitoring events
+- 7 alerts at rule level 12 or above
+- 5 authentication failure events
+- Security monitoring groups including Nginx, web, and access logs
+
+![Blue Boy Shop Wazuh Threat Hunting Dashboard](bbs-wazuh-threat-hunting.png)
+
+### 2. Security Event Investigation
+
+The Wazuh Events view displayed security records collected from the production server.
+
+Examples included:
+
+- SSH login attempts using nonexistent usernames
+- Vulnerability detection and update notifications
+- Security rule classifications and severity levels
+- Timestamps and endpoint identification
+
+![Blue Boy Shop Wazuh Security Events](bbs-wazuh-security-events.png)
+
+### 3. Analysis and Learning Outcomes
+
+Through this monitoring exercise, I practiced:
+
+- Verifying Wazuh agent connectivity
+- Reviewing centralized security events
+- Identifying authentication-related alerts
+- Understanding security rule levels
+- Monitoring web server activity
+- Reviewing vulnerability detection notifications
+
+**Important:** The event counts represent Wazuh monitoring records, not confirmed cyberattacks. No successful intrusion or controlled attack simulation is claimed.
+
+### Security and Privacy
+
+The published evidence excludes production credentials, customer information, private log contents, and sensitive server configuration details.
 
 ## Author
 
